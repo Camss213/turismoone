@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/voiture-ajout-style.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="voiture-ajout-section">
+    <div class="voiture-ajout-container">
+        <h1 class="voiture-ajout-title">Ajouter une voiture</h1>
+
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+
+        {% if form.vars.errors|length > 0 %}
+            <div class="form-error">
+                {% for error in form.vars.errors %}
+                    <p class="error-text">{{ error.message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="voiture-ajout-grid">
+            <div class="form-group">
+                {{ form_label(form.marque) }}
+                {{ form_widget(form.marque, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.modele) }}
+                {{ form_widget(form.modele, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.annee) }}
+                {{ form_widget(form.annee, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.prixParJour) }}
+                {{ form_widget(form.prixParJour, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+            <div class="form-group full-width">
+                {{ form_label(form.localisation) }}
+                {{ form_widget(form.localisation, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+            <div class="form-group full-width">
+                {{ form_label(form.description) }}
+                {{ form_widget(form.description, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+            <div class="form-group full-width">
+                {{ form_label(form.disponible) }}
+                {{ form_widget(form.disponible, {'attr': {'class': 'voiture-checkbox'}}) }}
+            </div>
+            <div class="form-group full-width">
+                {{ form_label(form.imageFile) }}
+                {{ form_widget(form.imageFile, {'attr': {'class': 'voiture-input'}}) }}
+            </div>
+        </div>
+
+        {{ form_end(form) }}
+
+        <div class="retour-container">
+            <a href="{{ path('app_voitures') }}" class="voiture-btn retour-btn">
+                ← Retour à la liste des voitures
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
