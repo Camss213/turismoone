@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/registrer.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="register-section">
+    <div class="register-container">
+        <h1 class="register-title">Créer un compte</h1>
+
+        {{ form_start(registrationForm) }}
+        <div class="register-grid">
+            <div class="form-group">
+                {{ form_label(registrationForm.nom) }}
+                {{ form_widget(registrationForm.nom, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.email) }}
+                {{ form_widget(registrationForm.email, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.plainPassword) }}
+                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.role) }}
+                {{ form_widget(registrationForm.role, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.telephone) }}
+                {{ form_widget(registrationForm.telephone, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.adresse) }}
+                {{ form_widget(registrationForm.adresse, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.codePostal) }}
+                {{ form_widget(registrationForm.codePostal, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.ville) }}
+                {{ form_widget(registrationForm.ville, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.pays) }}
+                {{ form_widget(registrationForm.pays, {'attr': {'class': 'form-input'}}) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.sexe) }}
+                {{ form_widget(registrationForm.sexe, {'attr': {'class': 'form-input'}}) }}
+            </div>
+        </div>
+
+        <button type="submit" class="register-btn">S'inscrire</button>
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+<section class="profil-section bg-car-image">
+    <div class="overlay"></div> {# optionnel si tu veux un assombrissement de fond, géré par CSS #}
+    <div class="container">
+        <h1 class="chrome-title">Mon Profil</h1>
+
+        <div class="profil-box chrome-box">
+            <p><strong>Nom :</strong> {{ app.user.nom }}</p>
+            <p><strong>Email :</strong> {{ app.user.email }}</p>
+            <p><strong>Rôle :</strong> {{ app.user.role }}</p>
+            <p><strong>Inscrit depuis :</strong> {{ app.user.createdAt|date('d/m/Y à H:i') }}</p>
+        </div>
+
+        <div class="profil-buttons">
+            <a href="{{ path('app_modifier_profil') }}" class="btn-edit">Modifier mes informations</a>
+            <form method="post" action="{{ path('app_logout') }}" style="display: inline-block;">
+                <button class="btn-red chrome-btn logout-btn" type="submit">Se déconnecter</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

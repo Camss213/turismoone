@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<section class="auth-section">
+    <div class="auth-container">
+        <h2>Connexion à votre compte</h2>
+        
+        {% if erreur %}
+            <div class="error-message">{{ erreur }}</div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            <input type="email" name="email" placeholder="Adresse e-mail" required>
+            <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
+            <button type="submit" class="btn-red">Se connecter</button>
+        </form>
+        <p class="auth-footer">Pas encore de compte ? <a href="{{ path('app_inscription') }}">Inscrivez-vous ici</a></p>
+        <p class="auth-footer">Mot de passe oublié ? <a href="{{ path('app_reinitialiser_mot_de_passe') }}">Réinitialisez-le ici</a></p>
+    </div>
+</section>
+{% endblock %}
