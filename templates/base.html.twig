@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}TourismoOne{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    
+    {# 💡 Bloc pour ajouter des styles personnalisés depuis d'autres templates #}
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+    <header class="main-header chrome-header">
+    <div class="container">
+        <a href="{{ path('app_home') }}" class="logo">
+        <img src="{{ asset('images/logo.png') }}" alt="TourismoOne" class="logo-img">
+        </a>
+<div class="audio-toggle-container">
+    <button id="musicToggle" title="Activer/Désactiver la musique">
+        🎵
+    </button>
+    <audio id="bgMusic" src="{{ asset('audio/musique.mp3') }}"></audio>
+</div>
+
+
+{% if app.user %}
+    <p class="welcome-msg">Bienvenue, {{ app.user.nom }} !</p>
+{% endif %}
+        <nav class="nav-links">
+            <a href="{{ path('app_home') }}" class="nav-link">Accueil</a>
+            <a href="{{ path('app_voitures') }}" class="nav-link">Voitures</a>
+            {# <a href="{{ path('app_reservations') }}" class="nav-link">Réservations</a> #}
+            <a href="{{ path('app_profil') }}" class="nav-link">Profil</a>
+        </nav>
+        <a href="{{ path('app_connexion') }}" class="btn-red chrome-btn">Connexion</a>
+    </div>
+</header>
+
+
+    {% block body %}{% endblock %}
+
+    <script>
+        // Effet de brillance dynamique
+        document.querySelectorAll('.chrome-text, .chrome-btn').forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                el.style.setProperty('--mouse-x', `${x}px`);
+                el.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+    <script>
+    const toggleBtn = document.getElementById("musicToggle");
+    const audio = document.getElementById("bgMusic");
+
+    let playing = false;
+
+    toggleBtn.addEventListener("click", () => {
+        if (!playing) {
+            audio.play();
+            toggleBtn.textContent = "⏯︎";
+        } else {
+            audio.pause();
+            toggleBtn.textContent = "▶";
+        }
+        playing = !playing;
+    });
+</script>
+</body>
+</html>

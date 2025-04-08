@@ -1,0 +1,86 @@
+/* === MODIFIER PROFIL STYLE === */
+.edit-profile-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 1rem;
+    background-color: #000;
+    min-height: 100vh;
+}
+
+.edit-profile-container {
+    background: rgba(20, 20, 20, 0.95);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+    border: 1px solid #333;
+}
+
+.edit-profile-title {
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.edit-profile-grid .full-width {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #ccc;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.edit-input {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background-color: #111;
+    color: white;
+    font-size: 1rem;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.save-btn {
+    display: block;
+    margin: 2.5rem auto 0 auto;
+    background: linear-gradient(145deg, #ff0000, #cc0000, #990000);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+}

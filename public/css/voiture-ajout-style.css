@@ -1,0 +1,153 @@
+/* === AJOUT VOITURE STYLE FIXED === */
+.voiture-ajout-section {
+    display: flex;
+    justify-content: center;
+    padding: 5rem 1rem;
+    min-height: 100vh;
+    background-color: #000;
+}
+
+.voiture-ajout-container {
+    background: rgba(20, 20, 20, 0.95);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 750px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+    border: 1px solid #333;
+}
+
+.voiture-ajout-title {
+    text-align: center;
+    color: white;
+    font-size: 2rem;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 2rem;
+}
+
+.voiture-ajout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.voiture-ajout-grid .full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    color: #ccc;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.voiture-input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 8px;
+    background-color: rgba(30, 30, 30, 0.8);
+    border: 1px solid #444;
+    color: white;
+    font-size: 1rem;
+}
+
+.voiture-input:focus {
+    outline: none;
+    border-color: red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.form-actions {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.voiture-btn {
+    padding: 0.8rem 2.2rem;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #ff0000, #cc0000, #990000);
+    color: white;
+    border: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.voiture-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+}
+
+/* Checkbox stylée */
+.disponible-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.voiture-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #ccc;
+}
+
+.voiture-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ff0000;
+    background-color: #111;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.4);
+}
+
+.voiture-checkbox:checked {
+    background-color: #ff0000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+}
+
+.voiture-checkbox:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* Message d’erreur */
+.form-error {
+    background-color: #330000;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ff4d4d;
+    border-radius: 8px;
+}
+
+.error-text {
+    color: #ff4d4d;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Bouton retour */
+.retour-btn {
+    display: inline-block;
+    background: #cc0000;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 2rem auto 0;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.retour-btn:hover {
+    background: #a80000;
+}

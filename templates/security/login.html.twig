@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<section class="auth-section">
+    <div class="auth-container chrome-box">
+        <h2 class="chrome-title">Connexion à votre compte</h2>
+
+        {% if error %}
+            <div class="error-message chrome-error">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            <div class="form-group">
+                <label for="inputEmail">Adresse e-mail</label>
+                <input type="email" name="email" id="inputEmail" value="{{ last_username }}" required class="chrome-input" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="inputPassword">Mot de passe</label>
+                <input type="password" name="password" id="inputPassword" required class="chrome-input" autocomplete="current-password">
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <div class="form-group remember-me">
+                <label><input type="checkbox" name="_remember_me"> Se souvenir de moi</label>
+            </div>
+
+            <button type="submit" class="btn-search chrome-btn">Se connecter</button>
+        </form>
+
+        <p class="auth-footer">
+            <a href="{{ path('app_inscription') }}">Créer un compte</a> | 
+            <a href="{{ path('app_reinitialiser_mot_de_passe') }}">Mot de passe oublié ?</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
