@@ -49,19 +49,23 @@ class VoitureType extends AbstractType
                 'label' => 'Disponibilité',
                 'required' => false,
             ])
+            
             ->add('imageFile', FileType::class, [
                 'label' => 'Image du véhicule',
                 'required' => true,
                 'mapped' => true,
                 'attr' => ['class' => 'chrome-input'],
-                'constraints' => [
-                    new File([
-                        'maxSize' => '2M',
-                        'mimeTypes' => ['image/jpeg', 'image/png'],
-                        'mimeTypesMessage' => 'Veuillez uploader une image JPEG ou PNG valide',
-                    ])
-                ]
+                // 🔴 on commente les contraintes
+                // 'constraints' => [
+                //     new File([
+                //         'maxSize' => '2M',
+                //         'mimeTypes' => ['image/jpeg', 'image/png', 'image/avif'],
+                //         'mimeTypesMessage' => 'Veuillez uploader une image valide (JPG, PNG, AVIF)',
+                //     ])
+                // ]
             ])
+            
+            
             ->add('submit', SubmitType::class, [
                 'label' => 'Ajouter la voiture',
                 'attr' => ['class' => 'voiture-btn']
