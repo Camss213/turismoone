@@ -36,6 +36,9 @@ public function ajouter(Request $request, EntityManagerInterface $em): Response
         $voiture->setUpdatedAt(new \DateTimeImmutable());
         $voiture->setDisponible(true);
 
+        dump($voiture->getImageFile()); 
+        dump($voiture->getImage());
+
         $em->persist($voiture);
         $em->flush();
 

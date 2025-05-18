@@ -9,7 +9,7 @@
     <div class="voiture-ajout-container">
         <h1 class="voiture-ajout-title">Ajouter une voiture</h1>
 
-        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        {{ form_start (form, {'attr': {'enctype': 'multipart/form-data'}}) }}
 
         {% if form.vars.errors|length > 0 %}
             <div class="form-error">
