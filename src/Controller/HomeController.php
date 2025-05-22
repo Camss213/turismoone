@@ -99,9 +99,10 @@ class HomeController extends AbstractController
         return $this->render('registration/register.html.twig');
     }
 
-    #[Route('/reinitialiser-mot-de-passe', name: 'app_reinitialiser_mot_de_passe')]
+    #[Route('/reset-password', name: 'app_forgot_password_request')]
     public function resetPassword(): Response
     {
         return new Response('<h2>Page de réinitialisation du mot de passe</h2>');
     }
+
 }

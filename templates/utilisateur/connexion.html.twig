@@ -17,7 +17,7 @@
             <button type="submit" class="btn-red">Se connecter</button>
         </form>
         <p class="auth-footer">Pas encore de compte ? <a href="{{ path('app_inscription') }}">Inscrivez-vous ici</a></p>
-        <p class="auth-footer">Mot de passe oublié ? <a href="{{ path('app_reinitialiser_mot_de_passe') }}">Réinitialisez-le ici</a></p>
+        <p class="auth-footer"><a href="{{ path('app_forgot_password_request') }}">Mot de passe oublié ?</a></p>
     </div>
 </section>
 {% endblock %}

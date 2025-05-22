@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}E-mail de réinitialisation envoyé{% endblock %}
+
+{% block body %}
+<style>
+    .reset-email-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 2rem;
+        background-color: #111;
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+        text-align: center;
+    }
+
+    .reset-email-container p {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .reset-email-container a {
+        color: #ff4d4d;
+        text-decoration: underline;
+        font-weight: bold;
+    }
+
+    .reset-email-container a:hover {
+        color: #ffffff;
+    }
+</style>
+
+<div class="reset-email-container">
+    <h1>E-mail de réinitialisation envoyé</h1>
+
+    <p>
+        Si un compte correspondant à votre adresse e-mail existe, un message vient de vous être envoyé avec un lien permettant de réinitialiser votre mot de passe.
+        Ce lien expirera dans :
+        <strong>{{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}</strong>.
+    </p>
+    
+    <p>
+        Si vous ne recevez pas d’e-mail, vérifiez votre dossier de spam ou
+        <a href="{{ path('app_forgot_password_request') }}">réessayez</a>.
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block body %}
+<section class="auth-section">
+    <div class="auth-container">
+        <h2 class="auth-title">Réinitialiser le mot de passe</h2>
+
+        {{ form_start(resetForm, {'attr': {'class': 'auth-form'}}) }}
+            <div class="form-group">
+                {{ form_label(resetForm.plainPassword.first, 'Nouveau mot de passe') }}
+                {{ form_widget(resetForm.plainPassword.first, {
+                    'attr': {'class': 'form-input', 'placeholder': 'Nouveau mot de passe'}
+                }) }}
+                <div class="form-error">{{ form_errors(resetForm.plainPassword.first) }}</div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(resetForm.plainPassword.second, 'Confirmez le mot de passe') }}
+                {{ form_widget(resetForm.plainPassword.second, {
+                    'attr': {'class': 'form-input', 'placeholder': 'Confirmez le mot de passe'}
+                }) }}
+                <div class="form-error">{{ form_errors(resetForm.plainPassword.second) }}</div>
+            </div>
+
+            <button class="btn-red" type="submit">Réinitialiser</button>
+        {{ form_end(resetForm) }}
+    </div>
+</section>
+
+<style>
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.auth-container {
+    background-color: #111;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    width: 100%;
+    max-width: 600px;
+    color: white;
+}
+
+.auth-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-input {
+    background-color: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 12px 15px;
+    color: white;
+    font-size: 16px;
+    width: 100%;
+}
+
+.form-input:focus {
+    border-color: red;
+    outline: none;
+}
+
+.form-error {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #ff4d4d;
+}
+
+.btn-red {
+    background: linear-gradient(to right, #ff0000, #cc0000);
+    border: none;
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-size: 16px;
+}
+
+.btn-red:hover {
+    background: linear-gradient(to right, #cc0000, #990000);
+}
+</style>
+{% endblock %}

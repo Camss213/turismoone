@@ -131,54 +131,29 @@
     <div class="hero-overlay"></div>
     <div class="container">
         <div class="hero-content">
-            <div class="hero-left">
-                <h1 class="chrome-title">
-                    Louez votre voiture d'exception<br>
-                    <span class="chrome-accent">pour sublimer vos évenements</span>
-                </h1>
-            <p class="hero-subtitle">
-                    Offrez-vous une expérience inoubliable en réservant une voiture d'exception pour vos occasions spéciales. Simple, rapide et sécurisé.
-            </p>
-            </div>
+    <div class="hero-left">
+        <h1 class="chrome-title">
+            Louez votre voiture d'exception<br>
+            <span class="chrome-accent">pour sublimer vos évenements</span>
+        </h1>
+        <p class="hero-subtitle">
+            Offrez-vous une expérience inoubliable en réservant une voiture d'exception pour vos occasions spéciales. Simple, rapide et sécurisé.
+        </p>
+    </div>
 
-            <div class="search-box chrome-box">
-                <h3 class="search-title">Trouvez votre voiture idéale</h3>
-                <form class="search-form" method="GET" action="{{ path('app_voitures') }}">
-                    <div class="form-group">
-                        <select name="localisation" class="chrome-input">
-                            <option value="">Ville de départ</option>
-                            {% for ville in villes %}
-                                <option value="{{ ville.localisation }}">{{ ville.localisation }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <select name="marque" class="chrome-input">
-                            <option value="">Marque</option>
-                            {% for marque in marques %}
-                                <option value="{{ marque.marque }}">{{ marque.marque }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <select name="modele" class="chrome-input">
-                            <option value="">Modèle</option>
-                            {% for modele in modeles %}
-                                <option value="{{ modele.modele }}">{{ modele.modele }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <input type="number" name="annee_min" class="chrome-input" placeholder="Année min">
-                        <input type="number" name="annee_max" class="chrome-input" placeholder="Année max" style="margin-top: 0.5rem;">
-                    </div>
-                    <div class="form-group">
-                        <input type="number" name="prix_max" class="chrome-input" placeholder="Prix max">
-                    </div>
-                    <button class="btn-search chrome-btn">Rechercher</button>
-                </form>
-            </div>
-            </div>
+    <div class="search-box chrome-box">
+        <h3 class="search-title">Pourquoi choisir TurismoOne ?</h3>
+        <ul style="color: #fff; padding-left: 1.2rem; margin-bottom: 1rem;">
+            <li>✓ Voitures haut de gamme sélectionnées</li>
+            <li>✓ Réservation rapide et facile</li>
+            <li>✓ Service client à votre écoute</li>
+        </ul>
+        <button class="btn-search chrome-btn" onclick="window.location.href='{{ path('app_voitures') }}'">
+            Explorer la flotte
+        </button>
+        <p class="hero-slogan" style="margin-top: 1rem; color: #ccc; font-style: italic;">Prenez la route avec élégance.</p>
+    </div>
+</div>
     </div>
 </section>
 {% endblock %}

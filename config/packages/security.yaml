@@ -27,6 +27,7 @@ security:
         path: /
 
   access_control:
+    - { path: ^/test-mail, roles: PUBLIC_ACCESS }
     - { path: ^/connexion, roles: PUBLIC_ACCESS }
     - { path: ^/inscription, roles: PUBLIC_ACCESS }
     - { path: ^/reset, roles: PUBLIC_ACCESS }

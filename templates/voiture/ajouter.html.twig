@@ -8,6 +8,36 @@
 <div class="voiture-ajout-section">
     <div class="voiture-ajout-container">
         <h1 class="voiture-ajout-title">Ajouter une voiture</h1>
+        <script>
+window.addEventListener('load', () => {
+    Swal.fire({
+        title: 'Conseil photo',
+        html: `
+            <div style="font-size: 16px; line-height: 1.6;">
+                Merci de choisir une <strong>photo nette et de bonne qualité</strong>.<br>
+                <em>Idéalement sans fond</em> pour mettre en valeur la voiture.
+            </div>
+        `,
+        background: '#111',
+        color: '#fff',
+        icon: 'info',
+        confirmButtonText: 'C’est noté !',
+        confirmButtonColor: '#e60000',
+        customClass: {
+            popup: 'animated fadeInDown faster',
+            title: 'swal2-title-custom'
+        }
+    });
+});
+</script>
+
+<style>
+.swal2-title-custom {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    color: #ff0000;
+}
+</style>
 
         {{ form_start (form, {'attr': {'enctype': 'multipart/form-data'}}) }}
 

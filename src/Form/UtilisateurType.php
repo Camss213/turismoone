@@ -20,7 +20,6 @@ class UtilisateurType extends AbstractType
             ->add('codePostal')
             ->add('ville')
             ->add('pays')
-            ->add('telephoneFixe')
             ->add('sexe', ChoiceType::class, [
                 'choices' => [
                     'Femme' => 'femme',
