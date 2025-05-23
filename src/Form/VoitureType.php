@@ -14,6 +14,8 @@ use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Validator\Constraints\File;
+use Vich\UploaderBundle\Form\Type\VichImageType;
+
 
 class VoitureType extends AbstractType
 {
@@ -50,20 +52,15 @@ class VoitureType extends AbstractType
                 'required' => false,
             ])
             
-            ->add('imageFile', FileType::class, [
+            ->add('imageFile', VichImageType::class, [
                 'label' => 'Image du véhicule',
-                'required' => true,
-                'mapped' => true,
-                'attr' => ['class' => 'chrome-input'],
-                // 🔴 on commente les contraintes
-                // 'constraints' => [
-                //     new File([
-                //         'maxSize' => '2M',
-                //         'mimeTypes' => ['image/jpeg', 'image/png', 'image/avif'],
-                //         'mimeTypesMessage' => 'Veuillez uploader une image valide (JPG, PNG, AVIF)',
-                //     ])
-                // ]
+                'required' => false,
+                'allow_delete' => false,
+                'download_uri' => false,
+                'image_uri' => false,
+                'attr' => ['class' => 'chrome-input']
             ])
+            
             
             
             ->add('submit', SubmitType::class, [

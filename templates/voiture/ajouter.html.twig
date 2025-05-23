@@ -2,6 +2,7 @@
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/voiture-ajout-style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
 {% endblock %}
 
 {% block body %}
@@ -39,58 +40,104 @@ window.addEventListener('load', () => {
 }
 </style>
 
-        {{ form_start (form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+{{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
 
-        {% if form.vars.errors|length > 0 %}
-            <div class="form-error">
-                {% for error in form.vars.errors %}
-                    <p class="error-text">{{ error.message }}</p>
-                {% endfor %}
-            </div>
-        {% endif %}
+{% if form.vars.errors|length > 0 %}
+    <div class="form-error">
+        {% for error in form.vars.errors %}
+            <p class="error-text">{{ error.message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
 
-        <div class="voiture-ajout-grid">
-            <div class="form-group">
-                {{ form_label(form.marque) }}
-                {{ form_widget(form.marque, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-            <div class="form-group">
-                {{ form_label(form.modele) }}
-                {{ form_widget(form.modele, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-            <div class="form-group">
-                {{ form_label(form.annee) }}
-                {{ form_widget(form.annee, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-            <div class="form-group">
-                {{ form_label(form.prixParJour) }}
-                {{ form_widget(form.prixParJour, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-            <div class="form-group full-width">
-                {{ form_label(form.localisation) }}
-                {{ form_widget(form.localisation, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-            <div class="form-group full-width">
-                {{ form_label(form.description) }}
-                {{ form_widget(form.description, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-            <div class="form-group full-width">
-                {{ form_label(form.disponible) }}
-                {{ form_widget(form.disponible, {'attr': {'class': 'voiture-checkbox'}}) }}
-            </div>
-            <div class="form-group full-width">
-                {{ form_label(form.imageFile) }}
-                {{ form_widget(form.imageFile, {'attr': {'class': 'voiture-input'}}) }}
-            </div>
-        </div>
-
-        {{ form_end(form) }}
-
-        <div class="retour-container">
-            <a href="{{ path('app_voitures') }}" class="voiture-btn retour-btn">
-                ← Retour à la liste des voitures
-            </a>
-        </div>
+<div class="voiture-ajout-grid">
+    <div class="form-group">
+        {{ form_label(form.marque) }}
+        {{ form_widget(form.marque, {'attr': {'class': 'voiture-input'}}) }}
+    </div>
+    <div class="form-group">
+        {{ form_label(form.modele) }}
+        {{ form_widget(form.modele, {'attr': {'class': 'voiture-input'}}) }}
+    </div>
+    <div class="form-group">
+        {{ form_label(form.annee) }}
+        {{ form_widget(form.annee, {'attr': {'class': 'voiture-input'}}) }}
+    </div>
+    <div class="form-group">
+        {{ form_label(form.prixParJour) }}
+        {{ form_widget(form.prixParJour, {'attr': {'class': 'voiture-input'}}) }}
+    </div>
+    <div class="form-group full-width">
+        {{ form_label(form.localisation) }}
+        {{ form_widget(form.localisation, {'attr': {'class': 'voiture-input'}}) }}
+    </div>
+    <div class="form-group full-width">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description, {'attr': {'class': 'voiture-input'}}) }}
+    </div>
+    <div class="form-group full-width">
+        {{ form_label(form.disponible) }}
+        {{ form_widget(form.disponible, {'attr': {'class': 'voiture-checkbox'}}) }}
+    </div>
+    <div class="form-group full-width">
+        <label for="imgInput">Image du véhicule (recadrée)</label>
+        <input type="file" id="imgInput" class="voiture-input" accept="image/*">
+        <img id="imgDisp" style="max-width:100%; margin-top:10px;">
+        <input type="hidden" name="image" id="hiddenImageField">
+        <button type="button" id="btnCrop" style="display:none; margin-top: 10px;">Recadrer & Uploader</button>
     </div>
 </div>
+
+<button type="submit" class="voiture-btn">Ajouter la voiture</button>
+{{ form_rest(form) }}
+{{ form_end(form, {'render_rest': false}) }}
+
+
+<div class="retour-container">
+    <a href="{{ path('app_voitures') }}" class="voiture-btn retour-btn">
+        ← Retour à la liste des voitures
+    </a>
+</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script>
+let cropper;
+const reader = new FileReader();
+
+imgInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file) {
+        reader.onload = function (e) {
+            imgDisp.src = e.target.result;
+            cropper?.destroy();
+            cropper = new Cropper(imgDisp, {
+                aspectRatio: 4 / 3,
+                viewMode: 1
+            });
+            btnCrop.style.display = 'inline-block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+btnCrop.addEventListener('click', () => {
+    cropper.getCroppedCanvas().toBlob(blob => {
+        const formData = new FormData();
+        formData.append('logo', blob);
+
+        fetch('/upload-voiture-image', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => {
+            hiddenImageField.value = data.filename;
+            alert('Image uploadée: ' + data.filename);
+        })
+        .catch(() => alert("Erreur d'upload"));
+    });
+});
+</script>
 {% endblock %}

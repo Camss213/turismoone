@@ -24,33 +24,34 @@ class VoitureController extends AbstractController
     }
 
     #[Route('/voitures/ajouter', name: 'app_voiture_ajouter')]
-#[IsGranted('ROLE_USER')]
-public function ajouter(Request $request, EntityManagerInterface $em): Response
-{
-    $voiture = new Voiture();
-    $form = $this->createForm(VoitureType::class, $voiture);
-    $form->handleRequest($request);
+    #[IsGranted('ROLE_USER')]
+    public function ajouter(Request $request, EntityManagerInterface $em): Response
+    {
+        $voiture = new Voiture();
+        $form = $this->createForm(VoitureType::class, $voiture);
+        $form->handleRequest($request);
+    
+        if ($form->isSubmitted() && $form->isValid()) {
+            $voiture->setProprietaire($this->getUser());
+            $voiture->setDisponible(true);
 
-    if ($form->isSubmitted() && $form->isValid()) {
-        $voiture->setProprietaire($this->getUser());
-        $voiture->setUpdatedAt(new \DateTimeImmutable());
-        $voiture->setDisponible(true);
-
-        dump($voiture->getImageFile()); 
-        dump($voiture->getImage());
-
-        $em->persist($voiture);
-        $em->flush();
-
-        $this->addFlash('success', 'Voiture ajoutée avec succès !');
-        return $this->redirectToRoute('app_voitures');
+            // Récupération du nom de fichier image via champ caché 'image'
+            $imageName = $request->request->get('image');
+            if ($imageName) {
+                $voiture->setImage($imageName);
+            }
+    
+            $em->persist($voiture);
+            $em->flush();
+    
+            $this->addFlash('success', 'Voiture ajoutée avec succès !');
+            return $this->redirectToRoute('app_voitures');
+        }
+    
+        return $this->render('voiture/ajouter.html.twig', [
+            'form' => $form->createView(),
+        ]);
     }
-
-    return $this->render('voiture/ajouter.html.twig', [
-        'form' => $form->createView(),
-    ]);
-}
-
 
     #[Route('/voiture/{id}', name: 'app_voiture_detail')]
     public function detail(Voiture $voiture): Response
